@@ -1,0 +1,28 @@
+# lean-proofs benchmark results
+# date: 2026-12-09T12:18:26Z
+# hw: Apple M3 Max
+# lean: Lean (version 4.34.0, arm64-apple-darwin24.6.0, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
+kind,name,elab_ms_over_baseline
+module,LeanProofs.Basic,265
+module,LeanProofs.VerifiedCompiler,411
+module,LeanProofs.ClassicProofs,374
+module,LeanProofs.StackMachine,445
+module,LeanProofs.VerifiedPrograms,815
+module,LeanProofs.CircuitBreaker,1400
+module,LeanProofs.CircuitBreakerLiveness,353
+theorem,baseline,0
+theorem,cb_no_short_counterexample_elab,241
+theorem,cb_no_short_counterexample_kernel,142
+theorem,cb_no_short_counterexample_native,35
+theorem,cb_reach0_closed_elab,396
+theorem,cb_reach0_closed_kernel,182
+theorem,cb_reach0_closed_native,20
+theorem,cb_reach0_inv_elab,177
+theorem,cb_reach0_inv_kernel,80
+theorem,cb_reach0_inv_native,1
+theorem,cb_reach0_no_open_to_closed_elab,215
+theorem,cb_reach0_no_open_to_closed_kernel,99
+theorem,cb_reach0_no_open_to_closed_native,8
+theorem,cb_saturated_elab,239
+theorem,cb_saturated_kernel,116
+theorem,cb_saturated_native,3
