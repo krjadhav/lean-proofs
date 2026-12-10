@@ -1,0 +1,9 @@
+# lean-proofs scaling: saturation check at size n
+"# states = n + 5, alphabet = 4n + 5, depth 5, ceiling 60s"
+n,states,alphabet,elab_ms,kernel_ms,native_ms
+5,10,25,228,97,-48
+10,15,45,1011,464,-54
+20,25,85,7108,3533,-34
+50,55,205,CEIL,CEIL,109
+100,105,405,FAIL,CEIL,866
+200,205,805,CEIL,CEIL,CEIL
