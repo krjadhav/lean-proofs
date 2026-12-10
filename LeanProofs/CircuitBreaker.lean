@@ -313,4 +313,38 @@ theorem never_open_to_closed (es : List Event) (hes : ∀ e ∈ es, e ∈ alphab
   reach₀_no_open_to_closed _
     (closed_set_sound cfg₀ alphabet₀ reach₀ reach₀_init reach₀_closed es hes) e he
 
+/-! ## Hand-proof comparison (G3)
+
+`reach₀_inv` above uses `decide +kernel` to case-analyze the ten
+reachable states. The alternative below factors the same claim through
+a concrete enumeration of `reach₀` and a structural case split on the
+resulting membership, so the invariant check is a hand case analysis
+once the state list is reduced to a literal. The `rfl` for the list
+equality is the kernel still unfolding `unroll` — definitionally equal
+by computation, but no `decide` driver — and the final `simp` is the
+structural piece. Both theorems are kept so the comparison is
+reproducible. -/
+
+/-- The explicit list of states reachable within four steps for `cfg₀`,
+    discovered by `#eval reach₀`. -/
+def reach₀Explicit : List State :=
+  [ .closed 0, .closed 1, .closed 2
+  , .opened 0, .opened 1, .opened 2, .opened 3, .opened 4, .opened 5
+  , .halfOpen ]
+
+set_option maxRecDepth 2000 in
+theorem reach₀_eq_explicit : reach₀ = reach₀Explicit := by
+  decide +kernel
+
+/-- Hand proof: invariant holds on each of the 10 enumerated states.
+    The `simp` closes 10 subgoals by unfolding `Invariant` and
+    discharging arithmetic on literals; no decision procedure runs over
+    the state space. -/
+theorem reach₀_inv_hand : ∀ s ∈ reach₀, Invariant cfg₀ s := by
+  rw [reach₀_eq_explicit]
+  intro s hs
+  simp only [reach₀Explicit, List.mem_cons, List.not_mem_nil, or_false] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp [Invariant, cfg₀]
+
 end CircuitBreaker
